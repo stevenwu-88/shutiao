@@ -136,7 +136,6 @@ body{background:var(--c);color:var(--dark);font-family:"Noto Sans TC",sans-serif
 @media(min-width:600px){
   html{background:var(--c)}
   body{max-width:860px}
-  .tab-bar{max-width:100%;left:0;transform:none}
   .page{padding-left:28px;padding-right:28px}
   .hdr{padding:36px 28px 52px}
   .gw-region-row,.gw-quick-row,.gw-attr-row,.filter-row,.ms-tabs,.rv-filter{flex-wrap:wrap;overflow-x:visible;height:auto}
@@ -154,6 +153,9 @@ body{background:var(--c);color:var(--dark);font-family:"Noto Sans TC",sans-serif
   box-shadow:0 -3px 14px rgba(251,192,44,.45);
   display:flex;z-index:90;
   gap:5px;padding:7px 8px calc(7px + env(safe-area-inset-bottom)) 8px;
+}
+@media(min-width:600px){
+  .tab-bar{max-width:100%;left:0;transform:none}
 }
 .tab-btn{
   flex:1;padding:9px 4px 8px;border:none;
