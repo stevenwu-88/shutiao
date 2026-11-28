@@ -1,0 +1,24 @@
+{
+  "name": "小羊的育兒基地",
+  "short_name": "育兒基地",
+  "description": "前幼師小羊的育兒工具箱：蒙氏活動庫・發展里程碑・出遊景點・精選團購",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdf8f2",
+  "theme_color": "#fdf8f2",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
