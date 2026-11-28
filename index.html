@@ -2890,7 +2890,7 @@ function gwRenderPlaces(){
       if(county && s.county!==county) return false;
       if(type && s.type!==type && type!=='__saved__') return false;
       if(sq){
-        var haystack=(s.title+' '+s.venue+' '+(s.tips||[]).join(' ')).toLowerCase();
+        var haystack=(s.title+' '+s.venue+' '+s.county+' '+s.region+' '+s.type+' '+(s.window||'')+' '+(s.tips||[]).join(' ')).toLowerCase();
         if(haystack.indexOf(sq)<0) return false;
       }
       return true;
