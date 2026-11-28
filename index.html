@@ -2,15 +2,15 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>小羊的育兒基地</title>
-<meta name="description" content="前幼師小羊的育兒工具箱：蒙氏活動庫發展里程碑精選團購"/>
+<meta name="description" content="幼師小羊的育兒工具箱：蒙氏活動庫發展里程碑精選團購"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-
+html{background:#e8e6e0}
 
 :root{
  --y:#FBC02C;--r:#DC383F;
@@ -668,6 +668,9 @@ body{background:var(--c);color:var(--dark);font-family:"Noto Sans TC",sans-serif
 }
 
 .gw-pagination{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 4px}
+.gw-pg-btn{padding:7px 16px;border-radius:100px;border:1.5px solid #e8e8e4;background:#fff;font-family:"Noto Sans TC",sans-serif;font-size:.75rem;font-weight:700;color:var(--dark);cursor:pointer;transition:all .18s}
+.gw-pg-btn:hover:not(:disabled){background:var(--y);border-color:var(--y)}
+.gw-pg-btn:disabled{opacity:.35;cursor:default}
 .gw-page-btn{padding:7px 18px;border-radius:20px;border:1.5px solid #e0e0e0;background:#fff;font-size:13px;cursor:pointer;transition:.15s}
 .gw-page-btn:disabled{opacity:.35;cursor:default}
 .gw-page-info{font-size:13px;color:#888}
@@ -697,10 +700,10 @@ body{background:var(--c);color:var(--dark);font-family:"Noto Sans TC",sans-serif
 .gw-search-wrap i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#aaa;font-size:16px}
 .gw-search{width:100%;box-sizing:border-box;padding:10px 12px 10px 36px;border-radius:12px;border:1.5px solid #e8e8e8;background:#f9f9f9;font-size:14px;outline:none}
 .gw-search:focus{border-color:var(--y);background:#fff}
-.gw-cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:10px}
-.gw-cat-btn{padding:10px 8px;border-radius:12px;border:1.5px solid #e0e0e0;background:#f4f4f4;font-size:13px;font-weight:600;color:#555;cursor:pointer;text-align:left;line-height:1.3;transition:.15s}
+.gw-cat-grid{display:flex;overflow-x:auto;gap:7px;margin-bottom:10px;padding-bottom:4px;scrollbar-width:none}
+.gw-cat-grid::-webkit-scrollbar{display:none}
+.gw-cat-btn{padding:7px 14px;border-radius:100px;border:1.5px solid #e0e0e0;background:#f4f4f4;font-size:.75rem;font-weight:600;color:#555;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:.15s}
 .gw-cat-btn.on{background:var(--dark);border-color:var(--dark);color:#fff}
-.gw-cat-btn.full-row{grid-column:1/-1}
 .gw-plays-row{display:flex;align-items:center;gap:7px;margin-bottom:10px;flex-wrap:wrap}
 .gw-plays-label{font-size:12px;color:#888;white-space:nowrap}
 .gw-play-pill{padding:5px 10px;border-radius:16px;border:1.5px solid #e0e0e0;background:#f4f4f4;font-size:12px;color:#555;cursor:pointer;transition:.15s}
@@ -708,19 +711,22 @@ body{background:var(--c);color:var(--dark);font-family:"Noto Sans TC",sans-serif
 .gw-result-bar{display:flex;align-items:center;justify-content:space-between;margin:6px 0 10px}
 .gw-result-count{font-size:13px;font-weight:700;color:var(--dark)}
 .gw-result-count span{color:#aaa;font-weight:400}
-.gw-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.gw-card2{background:#fff;border-radius:13px;padding:10px;box-shadow:0 1px 4px rgba(0,0,0,.06);transition:.1s;cursor:default}
-.gw-card2:active{transform:scale(.98)}
-.gw-card2-top{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:5px}
+.gw-cards{display:flex;flex-direction:column;gap:10px}
+.gw-card2{background:#fff;border-radius:16px;border:1.5px solid #e8e8e4;padding:14px;display:flex;gap:12px;align-items:flex-start;transition:transform .2s,box-shadow .2s;cursor:default}
+.gw-card2:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.gw-card2-ico{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.gw-card2-body{flex:1;min-width:0}
+.gw-card2-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px}
 .gw-badge{font-size:10px;padding:2px 6px;border-radius:8px;font-weight:600}
 .gw-badge-cat{background:#FEF3C7;color:#92400E}
 .gw-badge-free{background:#D1FAE5;color:#065F46}
 .gw-badge-paid{background:#EDE9FE;color:#5B21B6}
 .gw-badge-water{background:#DBEAFE;color:#1E40AF}
 .gw-badge-sand{background:#FEF9C3;color:#854D0E}
-.gw-card2-name{font-size:13px;font-weight:700;color:var(--dark);margin-bottom:3px;line-height:1.3}
-.gw-card2-loc{font-size:11px;color:#aaa;margin-bottom:4px}
-.gw-card2-hl{font-size:11px;color:#666;line-height:1.4}
+.gw-card2-name{font-size:.88rem;font-weight:700;color:var(--dark);margin-bottom:4px;line-height:1.3}
+.gw-card2-loc{font-size:.73rem;color:#7a7a78;margin-bottom:4px}
+.gw-card2-hl{font-size:.73rem;color:#7a7a78;line-height:1.5;margin-bottom:5px}
+.gw-card2-tags{display:flex;gap:5px;flex-wrap:wrap}
 .gw-month-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:10px}
 .gw-s-search-wrap{margin:0 0 10px;position:relative}
 .gw-s-search-input{width:100%;box-sizing:border-box;padding:9px 14px 9px 36px;border-radius:20px;border:1.5px solid #e0e0e0;font-size:13px;background:#f9f9f9;outline:none;transition:.15s}
@@ -826,12 +832,12 @@ body{background:var(--c);color:var(--dark);font-family:"Noto Sans TC",sans-serif
 
 <!-- ══ PAGE: 玩什麼 ══ -->
 <div class="page" id="p-play">
- <div class="share-bar" onclick="if(navigator.share)navigator.share({title:'小羊的育兒基地',text:'前幼師整理的蒙氏活動庫，免費看！',url:location.href})">
-  <span class="sb-icon"><i class="ph-bold ph-game-controller"></i></span>
-  <div class="sb-text"><strong>免費蒙氏活動庫</strong><span>前幼師精選，按年齡篩選，立刻帶孩子玩</span></div>
+ <a class="share-bar" href="https://line.me/ti/g2/64mkpVAvibHi1Ya-jQI7-lsA2s4Co7du4wMyTQ" style="text-decoration:none">
+  <span class="sb-icon"><i class="ph-bold ph-chats-circle"></i></span>
+  <div class="sb-text"><strong>歡迎加入 LINE 群</strong><span>在家陪玩有方向，快樂育兒不傷腦筋</span></div>
   <span class="sb-arrow">›</span>
- </div>
- <div class="sec-hd"><div class="dot" style="background:var(--y)"></div>依年齡</div>
+ </a>
+ <div class="sec-hd"><div class="dot" style="background:var(--y)"></div>幼師精選活動庫，在家就能玩</div>
  <div class="filter-row" id="age-filters">
   <button class="fpill on" data-age="all">全部</button>
   <button class="fpill" data-age="0-1">0–1 歲</button>
@@ -848,6 +854,7 @@ body{background:var(--c);color:var(--dark);font-family:"Noto Sans TC",sans-serif
     <button class="fpill" data-type="大小肌肉"><i class="ph-bold ph-person-simple-run"></i> 大小肌肉</button>
   </div>
  <div class="act-grid" id="act-grid"></div>
+ <div class="gw-pagination" id="act-pagination"></div>
  <div class="footer" style="margin-top:12px">持續新增中 · 歡迎分享給需要的媽媽朋友 </div>
 </div>
 
@@ -864,20 +871,8 @@ body{background:var(--c);color:var(--dark);font-family:"Noto Sans TC",sans-serif
    <i class="ph-bold ph-magnifying-glass"></i>
    <input class="gw-search" id="gw-search" placeholder="搜尋景點、地區或特色…" autocomplete="off">
   </div>
-  <div class="gw-cat-grid" id="gw-cat-grid">
-   <button class="gw-cat-btn on full-row" data-cat="">🗺 全部探索</button>
-<button class="gw-cat-btn" data-cat="親子農場">🌾 親子農場</button>
-<button class="gw-cat-btn" data-cat="觀光工廠">🏭 觀光工廠</button>
-<button class="gw-cat-btn" data-cat="手作體驗">🎨 手作體驗</button>
-<button class="gw-cat-btn" data-cat="共融公園">🛝 共融公園</button>
-<button class="gw-cat-btn" data-cat="育兒中心">🏠 育兒中心</button>
-<button class="gw-cat-btn" data-cat="動物園水族館">🦁 動物園水族館</button>
-<button class="gw-cat-btn" data-cat="博物館">🏛 博物館</button>
-<button class="gw-cat-btn" data-cat="主題樂園">🎢 主題樂園</button>
-<button class="gw-cat-btn" data-cat="親子餐廳">🍜 親子餐廳</button>
-  </div>
   <div class="gw-region-row" id="gw-region-row-places">
-<button class="gw-region-btn on" data-region="">全區</button>
+<button class="gw-region-btn on" data-region="">全台</button>
 <button class="gw-region-btn" data-region="北部">北部</button>
 <button class="gw-region-btn" data-region="中部">中部</button>
 <button class="gw-region-btn" data-region="南部">南部</button>
@@ -886,15 +881,27 @@ body{background:var(--c);color:var(--dark);font-family:"Noto Sans TC",sans-serif
 </div>
 <div class="gw-quick-row" id="gw-quick-row">
   <button class="gw-quick-btn heart-btn" id="gw-btn-saved" data-quick="saved">❤️ 我的收藏</button>
-  <button class="gw-quick-btn" id="gw-btn-free" data-attr="free">只找免費</button>
+  <button class="gw-quick-btn" id="gw-btn-free" data-attr="free">免費</button>
   <button class="gw-quick-btn" id="gw-btn-baby" data-attr="baby">0–2歲</button>
-  <button class="gw-quick-btn" id="gw-btn-rain" data-quick="rain">🌧️ 雨天備案</button>
+  <button class="gw-quick-btn" id="gw-btn-rain" data-quick="rain">雨天備案</button>
 </div>
 <div class="gw-attr-row gw-plays-row" id="gw-attr-row">
   <button class="gw-attr-btn" id="gw-btn-sand" data-attr="sand">玩沙</button>
   <button class="gw-attr-btn" id="gw-btn-water" data-attr="water">玩水</button>
   <button class="gw-attr-btn" id="gw-btn-ballpit" data-attr="ballpit">球池</button>
 </div>
+  <div class="gw-cat-grid" id="gw-cat-grid">
+   <button class="gw-cat-btn on" data-cat="">全部探索</button>
+<button class="gw-cat-btn" data-cat="親子農場">親子農場</button>
+<button class="gw-cat-btn" data-cat="觀光工廠">觀光工廠</button>
+<button class="gw-cat-btn" data-cat="手作體驗">手作體驗</button>
+<button class="gw-cat-btn" data-cat="共融公園">共融公園</button>
+<button class="gw-cat-btn" data-cat="育兒中心">育兒中心</button>
+<button class="gw-cat-btn" data-cat="動物園水族館">動物園水族館</button>
+<button class="gw-cat-btn" data-cat="博物館">博物館</button>
+<button class="gw-cat-btn" data-cat="主題樂園">主題樂園</button>
+<button class="gw-cat-btn" data-cat="親子餐廳">親子餐廳</button>
+  </div>
 <div class="gw-saved-view" id="gw-saved-view">
   <div class="gw-saved-title">❤️ 我的收藏</div>
   <div class="gw-saved-list" id="gw-saved-list"></div>
@@ -914,7 +921,7 @@ body{background:var(--c);color:var(--dark);font-family:"Noto Sans TC",sans-serif
   <span class="gw-page-info" id="gw-page-info"></span>
   <button class="gw-page-btn" id="gw-page-next">下一頁 ›</button>
 </div>
-<div class="gw-verify-note" style="margin-top:8px">資料來源：小日子出走<br>出發前建議確認營業時間與票價</div>
+<div class="gw-verify-note" style="margin-top:8px">出發前建議確認營業時間與票價</div>
  </div>
 
  <!-- 季節活動 panel -->
@@ -959,7 +966,8 @@ body{background:var(--c);color:var(--dark);font-family:"Noto Sans TC",sans-serif
    <div class="gw-result-count" id="gw-s-count">找到 <strong>92</strong> 筆活動</div>
   </div>
   <div id="gw-seasonal-grid"></div>
-  <div class="gw-verify-note">資料來源：小日子出走，部分活動為週期性舉辦<br>出發前建議查詢主辦單位確認日期</div>
+  <div class="gw-pagination" id="gw-s-pagination"></div>
+  <div class="gw-verify-note">部分活動為週期性舉辦<br>出發前建議查詢主辦單位確認日期</div>
  </div>
 </div>
 
@@ -2195,7 +2203,8 @@ var ACTS = [
 // ── RENDER ACTIVITIES
 
 // ── RENDER ACTIVITIES ──
-var curAge = 'all', curType = 'all';
+var curAge = 'all', curType = 'all', curActPage = 0;
+var ACT_PER_PAGE = 8;
 function renderActs() {
  var grid = document.getElementById('act-grid');
  var filtered = ACTS.filter(function(a) {
@@ -2205,9 +2214,24 @@ function renderActs() {
  });
  if (!filtered.length) {
   grid.innerHTML = '<div style="text-align:center;padding:40px 0;color:#aaa;font-size:.8rem">找不到符合條件的活動，試試其他篩選 </div>';
+  var ap=document.getElementById('act-pagination'); if(ap) ap.style.display='none';
   return;
  }
- grid.innerHTML = filtered.map(function(a, i) {
+ var actMaxPage = Math.max(0,Math.ceil(filtered.length/ACT_PER_PAGE)-1);
+ if(curActPage>actMaxPage) curActPage=actMaxPage;
+ var pageActs = filtered.slice(curActPage*ACT_PER_PAGE,(curActPage+1)*ACT_PER_PAGE);
+ var ap=document.getElementById('act-pagination');
+ if(ap){
+   ap.style.display = filtered.length>ACT_PER_PAGE?'flex':'none';
+   if(filtered.length>ACT_PER_PAGE){
+     ap.innerHTML='<button class="gw-pg-btn" id="act-prev"'+(curActPage===0?' disabled':'')+'>‹ 上一頁</button>'+
+       '<span style="font-size:.78rem;color:var(--g)">'+(curActPage+1)+' / '+(actMaxPage+1)+'</span>'+
+       '<button class="gw-pg-btn" id="act-next"'+(curActPage>=actMaxPage?' disabled':'')+'>下一頁 ›</button>';
+     document.getElementById('act-prev').onclick=function(){if(curActPage>0){curActPage--;renderActs();document.getElementById('p-play').scrollIntoView();}};
+     document.getElementById('act-next').onclick=function(){if(curActPage<actMaxPage){curActPage++;renderActs();document.getElementById('p-play').scrollIntoView();}};
+   }
+ }
+ grid.innerHTML = pageActs.map(function(a, i) {
   var colorMap = {'--ss':'var(--ys)','--bs':'var(--ys)','--ys':'var(--ys)','--os':'var(--ys)','--rs':'var(--rs)'};
     var typeColorMap = {
       '蒙氏':   'background:#FEF3D0;color:#7a5800',
@@ -2247,14 +2271,14 @@ document.getElementById('age-filters').addEventListener('click', function(e) {
  if (!e.target.dataset.age) return;
  document.querySelectorAll('#age-filters .fpill').forEach(function(b){b.classList.remove('on')});
  e.target.classList.add('on');
- curAge = e.target.dataset.age;
+ curAge = e.target.dataset.age; curActPage=0;
  renderActs();
 });
 document.getElementById('type-filters').addEventListener('click', function(e) {
  if (!e.target.dataset.type) return;
  document.querySelectorAll('#type-filters .fpill').forEach(function(b){b.classList.remove('on')});
  e.target.classList.add('on');
- curType = e.target.dataset.type;
+ curType = e.target.dataset.type; curActPage=0;
  renderActs();
 });
 renderActs();
@@ -2759,8 +2783,20 @@ function gwRenderPlaces(){
       infoEl.textContent = (gwState.page+1)+' / '+(maxPage+1)+' 頁';
     }
   }
+  var CAT_STYLE = {
+    '親子農場':  {bg:'#EAF0E4',ic:'🌾'},
+    '觀光工廠':  {bg:'#DFF0F7',ic:'🏭'},
+    '手作體驗':  {bg:'#FEEBD8',ic:'✂️'},
+    '共融公園':  {bg:'#FEF3D0',ic:'🎠'},
+    '育兒中心':  {bg:'#FDDCDC',ic:'🧸'},
+    '動物園水族館':{bg:'#D6F0EF',ic:'🐠'},
+    '博物館':   {bg:'#EDE8F7',ic:'🏛'},
+    '主題樂園':  {bg:'#FEF0D8',ic:'🎡'},
+    '親子餐廳':  {bg:'#FDEAE8',ic:'🍽'},
+  };
   grid.innerHTML = pageItems.map(function(p){
-    var catBadge = p.cats[0]?'<span class="gw-badge gw-badge-cat">'+p.cats[0]+'</span>':'';
+    var cat = p.cats[0]||'';
+    var cs = CAT_STYLE[cat]||{bg:'#F5F5F3',ic:'📍'};
     var costBadge = p.cost==='free'?'<span class="gw-badge gw-badge-free">免費</span>':p.cost==='paid'?'<span class="gw-badge gw-badge-paid">付費</span>':'';
     var playBadges = p.plays.map(function(pl){
       var cls = pl==='玩水'?'gw-badge-water':pl==='玩沙'?'gw-badge-sand':'gw-badge-free';
@@ -2769,10 +2805,16 @@ function gwRenderPlaces(){
     var isSaved = gwSaved.indexOf(p.id)>=0;
     var heartBtn = '<button class="gw-heart-card'+(isSaved?' on':'')+'" data-pid="'+p.id+'" aria-label="收藏">'+(isSaved?'❤️':'🤍')+'</button>';
     return '<div class="gw-card2" data-pid="'+p.id+'">'+
-      '<div class="gw-card2-top">'+catBadge+costBadge+playBadges+heartBtn+'</div>'+
-      '<div class="gw-card2-name">'+p.name+'</div>'+
-      '<div class="gw-card2-loc">📍 '+p.county+'</div>'+
-      '<div class="gw-card2-hl">'+p.highlight+'</div>'+
+      '<div class="gw-card2-ico" style="background:'+cs.bg+'">'+cs.ic+'</div>'+
+      '<div class="gw-card2-body">'+
+        '<div class="gw-card2-top">'+
+          '<div class="gw-card2-name">'+p.name+'</div>'+
+          heartBtn+
+        '</div>'+
+        '<div class="gw-card2-loc">📍 '+p.county+'</div>'+
+        '<div class="gw-card2-hl">'+p.highlight+'</div>'+
+        '<div class="gw-card2-tags">'+costBadge+playBadges+'</div>'+
+      '</div>'+
       '</div>';
   }).join('');
 }
@@ -2820,7 +2862,7 @@ function gwRenderPlaces(){
   });
 
   // ── Seasonal ──
-  var sState = {month:0, county:'', type:'', region:'', q:''};
+  var sState = {month:0, county:'', type:'', region:'', q:'', page:0};
 
   // Build month counts
   var mCounts = {};
@@ -2840,11 +2882,16 @@ function gwRenderPlaces(){
       }
       return true;
     });
+    var S_PER_PAGE = 8;
+    var totalCount = filtered.length;
+    var maxPage = Math.max(0, Math.ceil(totalCount/S_PER_PAGE)-1);
+    if(sState.page > maxPage) sState.page = maxPage;
+    var pageItems = filtered.slice(sState.page*S_PER_PAGE, (sState.page+1)*S_PER_PAGE);
     var cntEl = document.getElementById('gw-s-count');
-    if(cntEl) cntEl.innerHTML = '找到 <strong>'+filtered.length+'</strong> 筆活動';
+    if(cntEl) cntEl.innerHTML = '找到 <strong>'+totalCount+'</strong> 筆活動';
     var grid = document.getElementById('gw-seasonal-grid');
     if(!grid) return;
-    grid.innerHTML = filtered.map(function(s){
+    grid.innerHTML = pageItems.map(function(s){
       var tips = s.tips&&s.tips.length?'<div class="gw-s-tips">'+s.tips.map(function(t){return '<span class="gw-s-tip">'+t+'</span>'}).join('<br>')+'</div>':'';
       return '<div class="gw-s-card">'+
         '<div class="gw-s-top"><span class="gw-s-type">'+s.type+'</span><span class="gw-s-region">'+s.county+'</span></div>'+
@@ -2854,6 +2901,19 @@ function gwRenderPlaces(){
         tips+
         '</div>';
     }).join('');
+    var pagEl = document.getElementById('gw-s-pagination');
+    if(pagEl){
+      var showPag = totalCount > S_PER_PAGE;
+      pagEl.style.display = showPag ? 'flex' : 'none';
+      if(showPag){
+        pagEl.innerHTML =
+          '<button class="gw-pg-btn" id="gw-s-prev" '+(sState.page===0?'disabled':'')+'>‹ 上一頁</button>'+
+          '<span style="font-size:.78rem;color:var(--g)">'+( sState.page+1)+' / '+(maxPage+1)+'</span>'+
+          '<button class="gw-pg-btn" id="gw-s-next" '+(sState.page>=maxPage?'disabled':'')+'>下一頁 ›</button>';
+        document.getElementById('gw-s-prev').onclick = function(){if(sState.page>0){sState.page--;gwRenderSeasonal();window.scrollTo(0,document.getElementById('gw-seasonal-panel').offsetTop-60);}};
+        document.getElementById('gw-s-next').onclick = function(){if(sState.page<maxPage){sState.page++;gwRenderSeasonal();window.scrollTo(0,document.getElementById('gw-seasonal-panel').offsetTop-60);}};
+      }
+    }
   }
 
   gwRenderSeasonal();
@@ -2862,7 +2922,7 @@ function gwRenderPlaces(){
   var sSearchEl = document.getElementById('gw-s-search');
   if(sSearchEl){
     sSearchEl.addEventListener('input', function(){
-      sState.q = this.value;
+      sState.q = this.value; sState.page=0;
       gwRenderSeasonal();
     });
   }
@@ -2875,7 +2935,7 @@ function gwRenderPlaces(){
       document.querySelectorAll('.gw-month-btn').forEach(function(b){b.classList.remove('on')});
       btn.classList.add('on'); sState.month=m;
     }
-    gwRenderSeasonal();
+    sState.page=0; gwRenderSeasonal();
   });
 
 
@@ -2885,7 +2945,7 @@ function gwRenderPlaces(){
     if(!btn) return;
     document.querySelectorAll('.gw-type-pill2').forEach(function(b){b.classList.remove('on')});
     btn.classList.add('on');
-    sState.type = btn.dataset.type || '';
+    sState.type = btn.dataset.type || ''; sState.page=0;
     gwRenderSeasonal();
   });
 
@@ -2895,7 +2955,7 @@ function gwRenderPlaces(){
     if(!btn) return;
     document.querySelectorAll('#gw-region-row-seasonal .gw-region-btn').forEach(function(b){b.classList.remove('on')});
     btn.classList.add('on');
-    sState.region = btn.dataset.region||'';
+    sState.region = btn.dataset.region||''; sState.page=0;
     gwRenderSeasonal();
   });
 
@@ -2997,6 +3057,39 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 });
 
+// ── Mouse-drag scroll for horizontal pill rows (desktop) ──
+(function(){
+  var SEL = '.gw-cat-grid,.gw-region-row,.gw-quick-row,.gw-attr-row,.filter-row,.ms-tabs,.rv-filter,.rv-star-row,.cat-row';
+  function attachDrag(el){
+    var down=false,sx=0,sl=0;
+    el.addEventListener('mousedown',function(e){
+      down=true;sx=e.pageX;sl=el.scrollLeft;
+      el.style.cursor='grabbing';el.style.userSelect='none';
+    });
+    document.addEventListener('mouseup',function(){
+      if(!down)return;down=false;
+      el.style.cursor='';el.style.userSelect='';
+    });
+    el.addEventListener('mousemove',function(e){
+      if(!down)return;
+      el.scrollLeft=sl-(e.pageX-sx);
+    });
+    el.addEventListener('mouseleave',function(){
+      if(!down)return;down=false;
+      el.style.cursor='';el.style.userSelect='';
+    });
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    document.querySelectorAll(SEL).forEach(attachDrag);
+    // also observe future elements (pagination re-renders inject new rows)
+    var mo=new MutationObserver(function(){
+      document.querySelectorAll(SEL).forEach(function(el){
+        if(!el._dragAttached){el._dragAttached=true;attachDrag(el);}
+      });
+    });
+    mo.observe(document.body,{childList:true,subtree:true});
+  });
+})();
 </script>
 </body>
 </html>
