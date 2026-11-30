@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>小羊的育兒基地</title>
-<meta name="description" content="幼師小羊的育兒工具箱：蒙氏活動庫發展里程碑精選團購"/>
+<meta name="description" content="前幼師小羊的育兒工具箱：蒙氏活動庫發展里程碑精選團購"/>
 <link rel="manifest" href="/manifest.json"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
@@ -321,6 +321,14 @@ body{background:var(--c);color:var(--dark);font-family:"Noto Sans TC",sans-serif
  80%{transform:scale(1.1) rotate(2deg)}
  100%{transform:scale(1.08) rotate(0deg)}
 }
+.gb-urgent .gb-enddate-badge{animation:urgentPulse 1s ease-in-out infinite;background:#ff4444;color:#fff;}
+.gb-urgent .gb-btn{animation:urgentPulse 1.2s ease-in-out infinite;}
+@keyframes urgentPulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.85;transform:scale(1.03);}}
+.gb-card{cursor:pointer;}
+.gb-card-past{opacity:.55;filter:grayscale(60%);}
+.gb-card-past .gb-btn{background:#ccc;color:#888;pointer-events:none;cursor:default;}
+.gb-card-past .gb-countdown{display:none;}
+.gb-card-past .gb-enddate-badge{background:#ccc;color:#555;}
 .gb-btn{
  padding:8px 18px;border-radius:100px;
  font-size:.75rem;font-weight:700;
@@ -1032,6 +1040,13 @@ body{background:var(--c);color:var(--dark);font-family:"Noto Sans TC",sans-serif
  </div>
  <div class="gb-cards" id="upcoming-group-container"></div>
 
+ <!-- 已結束 -->
+ <div class="shop-section-label" id="past-group-label" style="display:none">
+  <span class="ssl-badge" style="background:#ccc;color:#666"><i class="ph-bold ph-check-circle"></i> 已結束</span>
+  <span class="ssl-title" style="color:#999">感謝大家的支持</span>
+ </div>
+ <div class="gb-cards" id="past-group-container"></div>
+
  <!-- 長期優惠 -->
  <div class="shop-section-label">
   <span class="ssl-badge ssl-badge-y"><i class="ph-bold ph-sparkle"></i> 長期優惠</span>
@@ -1145,7 +1160,26 @@ body{background:var(--c);color:var(--dark);font-family:"Noto Sans TC",sans-serif
       const key=name+'|'+start+'|'+end;
       if(seen.has(key)) return;
       seen.add(key);
-      if(today>end) return;
+      if(today>end){
+        // 已結束的開團 → 放到 past 區
+        const past=document.getElementById('past-group-container');
+        if(past){
+          const imgurls2=item.dataset.imgurls?item.dataset.imgurls.split('|').filter(Boolean):[];
+          const photos2=imgurls2.length?imgurls2:(window.gbImgs?.[name]||[]);
+          const [sy2,sm2,sd2]=start.split('-').map(Number);
+          const [ey2,em2,ed2]=end.split('-').map(Number);
+          const pcard=document.createElement('div');pcard.className='gb-card gb-card-past';
+          pcard.innerHTML=`${photos2.length?`<div class="gb-carousel"><div class="gb-car-track"><img src="${photos2[0]}" class="gb-car-img active" alt="商品照片" loading="lazy"></div></div>`:`<div class="gb-card-top"><div class="gb-card-icon" style="background:#ddd"><i class="ph-bold ${icon}"></i></div></div>`}
+            <div class="gb-enddate-badge"><i class="ph-bold ph-check-circle"></i> 已結束 ${em2}/${String(ed2).padStart(2,'0')}</div>
+            <div class="gb-card-top"><div class="gb-card-info"><div class="gb-brand">限時開團</div><div class="gb-name"></div><div class="gb-desc"></div></div></div>
+            <div class="gb-card-bottom"><span class="gb-btn">已結束</span></div>`;
+          pcard.querySelector('.gb-name').textContent=name;
+          if(pcard.querySelector('.gb-desc'))pcard.querySelector('.gb-desc').textContent=desc;
+          past.appendChild(pcard);
+          document.getElementById('past-group-label').style.display='';
+        }
+        return;
+      }
       const [sy,sm,sd]=start.split('-').map(Number);
       const [ey,em,ed]=end.split('-').map(Number);
       const displayRange=`${sm}/${sd} – ${em}/${ed}`;
@@ -1153,8 +1187,11 @@ body{background:var(--c);color:var(--dark);font-family:"Noto Sans TC",sans-serif
       const imgurls=item.dataset.imgurls?item.dataset.imgurls.split('|').filter(Boolean):[];const photos=imgurls.length?imgurls:(window.gbImgs?.[name]||[]);
       if(today>=start){
         const isLastDay=today===end;
+        const msLeft=endTimestamp(end)-Date.now();
+        const daysLeft=msLeft/86400000;
+        const isUrgent=daysLeft<=2;
         const card=document.createElement('div');
-        card.className='gb-card';
+        card.className='gb-card'+(isUrgent?' gb-urgent':'');
         card.dataset.product=name;
         const carId='gb-car-'+index;
         const validLink=/^https?:\/\//i.test(link);
@@ -1170,6 +1207,8 @@ body{background:var(--c);color:var(--dark);font-family:"Noto Sans TC",sans-serif
         card.querySelector('.gb-desc').textContent=desc;
         const btn=card.querySelector('.gb-btn');
         if(validLink)btn.href=link; else {btn.removeAttribute('href');btn.setAttribute('aria-disabled','true');}
+        // 整張卡可點擊
+        if(validLink){card.addEventListener('click',function(e){if(e.target.closest('.gb-car-dot,.gb-car-img'))return;window.location.href=link;});}
         current.appendChild(card);
         const nums=card.querySelectorAll('.gb-num');
         const update=()=>{
@@ -2511,7 +2550,7 @@ function addToCalendar(name, startStr, endStr) {
   var dates  = fmtGcal(s) + '/' + fmtGcal(e);
   var detail = encodeURIComponent('薯條的成長日誌精選團購開跑！記得把握時間下單 🛒');
   var url = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+title+'&dates='+dates+'&details='+detail;
-  var a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();document.body.removeChild(a);
+  window.location.href=url;
 }
 
 // ── COPY DISCOUNT CODE ──
