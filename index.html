@@ -821,6 +821,9 @@ body{background:var(--c);color:var(--dark);font-family:"Noto Sans TC",sans-serif
 /* ── MILESTONE IN LINKS PAGE ── */
 .ms-in-links .ms-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}
 .ms-in-links .ms-tabs::-webkit-scrollbar{display:none}
+
+#copy-toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:#333;color:#fff;padding:10px 20px;border-radius:20px;font-size:.85rem;opacity:0;transition:opacity .3s,transform .3s;z-index:9999;pointer-events:none;white-space:nowrap}
+#copy-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -1062,7 +1065,7 @@ body{background:var(--c);color:var(--dark);font-family:"Noto Sans TC",sans-serif
 
 <!-- 📦 統一開團資料庫 (隱藏不顯示) -->
 <div id="all-gb-items" style="display: none;">
-  <div class="uc-card" data-name="財水濕巾、空氣褲" data-start="2026-11-30" data-end="2026-12-06" data-icon="ph-package" data-bg="#E6F4FF" data-link="https://reurl.cc/dOdEG8" data-desc="最厚最水的溼紙巾，小孩和女生的接財褲都在這一團<br>折扣碼 shu100 滿2000折100"></div>
+  <div class="uc-card" data-name="財水濕巾、空氣褲" data-start="2026-11-30" data-end="2026-12-06" data-icon="ph-package" data-bg="#E6F4FF" data-link="https://reurl.cc/dOdEG8" data-desc="最厚最水的溼紙巾，小孩和女生的接財褲都在這一團<br>折扣碼 shu100 滿2000折100" data-code="shu100"></div>
   <div class="uc-card" data-name="波琳小姐蝴蝶酥" data-start="2026-12-01" data-end="2026-12-09" data-icon="ph-cookie" data-bg="#FFF0E6" data-link="https://09dwoc.my1shop.com/0oxqb0" data-desc="層層酥香的蝴蝶酥，火烤更酥脆，療癒的點心時光，送禮自享都合適"></div>
   <div class="uc-card" data-name="樂寶積木" data-start="2026-12-07" data-end="2026-12-13" data-icon="ph-cube" data-bg="#E6F4FF" data-link="https://lihi.cc/f4uoG" data-desc="風靡全球30年、銷售50多國，零件設計融合機械原理，大量啟發創造力，幼兒園愛用教材。官方LINE輸入「薯條專屬優惠」，滿$990折$100！"></div>
   <div class="uc-card" data-name="plusday蘋果洋蔥水" data-start="2026-12-14" data-end="2026-12-20" data-icon="ph-drop" data-bg="#E6FFE6" data-link="網址" data-desc="常溫保存免顧火，無添加的原味陪你好好照顧孩子"></div>
@@ -1138,7 +1141,7 @@ body{background:var(--c);color:var(--dark);font-family:"Noto Sans TC",sans-serif
     const seen=new Set();
     source.sort((a,b)=>a.dataset.start.localeCompare(b.dataset.start));
     source.forEach((item,index)=>{
-      const {name,start,end,icon='ph-star',bg='var(--ys)',link='',desc=''}=item.dataset;
+      const {name,start,end,icon='ph-star',bg='var(--ys)',link='',desc='',code=''}=item.dataset;
       if (!name || !/^\d{4}-\d{2}-\d{2}$/.test(start||'') || !/^\d{4}-\d{2}-\d{2}$/.test(end||'') || start>end) return;
       const key=name+'|'+start+'|'+end;
       if(seen.has(key)) return;
@@ -1167,7 +1170,18 @@ body{background:var(--c);color:var(--dark);font-family:"Noto Sans TC",sans-serif
         card.querySelector('.gb-name').textContent=name;
         card.querySelector('.gb-desc').innerHTML=desc;
         const btn=card.querySelector('.gb-btn');
-        if(validLink)btn.href=link; else {btn.removeAttribute('href');btn.setAttribute('aria-disabled','true');}
+        if(validLink){
+          if(code){
+            btn.removeAttribute('href');
+            btn.addEventListener('click',async()=>{
+              try{await navigator.clipboard.writeText(code);}catch(e){}
+              showCopyToast(code);
+              setTimeout(()=>{window.location.href=link;},600);
+            });
+          } else {
+            btn.href=link;
+          }
+        } else {btn.removeAttribute('href');btn.setAttribute('aria-disabled','true');}
         current.appendChild(card);
         const nums=card.querySelectorAll('.gb-num');
         const update=()=>{
@@ -3286,6 +3300,17 @@ if ('serviceWorker' in navigator) {
     mo.observe(document.body,{childList:true,subtree:true});
   });
 })();
+</script>
+
+<div id="copy-toast"></div>
+<script>
+function showCopyToast(code){
+  const t=document.getElementById('copy-toast');
+  t.textContent='折扣碼「'+code+'」已複製 ✓';
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer=setTimeout(()=>t.classList.remove('show'),2000);
+}
 </script>
 </body>
 </html>
