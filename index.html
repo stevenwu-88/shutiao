@@ -152,6 +152,14 @@ body{background:var(--c);color:var(--dark);font-family:"Noto Sans TC",sans-serif
   .gw-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .act-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 }
+@media(min-width:1200px){
+  body{max-width:1180px}
+  body #gw-places-grid.gw-cards,body #act-grid.gw-cards{grid-template-columns:1fr 1fr !important;column-gap:36px !important}
+  .hdr{padding:20px 28px 40px}
+  .avatar-btn img{width:84px;height:84px}
+  .avatar-row,.avatar-wrap{margin-bottom:8px}
+  .hdr-sub{margin-bottom:8px}
+}
 
 /* ── TAB BAR ── */
 .tab-bar{
