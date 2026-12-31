@@ -4018,6 +4018,26 @@ setInterval(renderRandom5, 5000);
     .catch(function(){});
 })();
 
+// ── 網址直接開到指定分頁：#goplay 出遊景點、#play 居家陪玩 ──
+(function(){
+  var names={};tabs.forEach(function(b){names[b.dataset.tab]=b});
+  function target(){
+    var h=(location.hash||'').replace('#','');
+    var q=''; try{q=new URLSearchParams(location.search).get('tab')||''}catch(e){}
+    return names[h]?h:(names[q]?q:'');
+  }
+  tabs.forEach(function(b){
+    b.addEventListener('click',function(){
+      try{history.replaceState(null,'',location.pathname+location.search+(b.dataset.tab==='shop'?'':'#'+b.dataset.tab))}catch(e){}
+    });
+  });
+  var t=target();
+  if(t&&t!=='shop'){
+    var go=function(){names[t].click()};
+    if(document.readyState==='complete') go(); else window.addEventListener('load',go);
+  }
+  window.addEventListener('hashchange',function(){var x=target();if(x&&!names[x].classList.contains('active'))names[x].click()});
+})();
 </script>
 
 <!-- ── REVIEW MODAL ── -->
